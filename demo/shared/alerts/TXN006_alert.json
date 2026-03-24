@@ -1,0 +1,28 @@
+{
+  "message_id": "7b8de890-fdf1-43cb-b9c8-d9b9cb6573b7",
+  "timestamp": "2026-03-24T08:47:03.276Z",
+  "source_agent": "notification_agent",
+  "target_agent": "monitoring_system",
+  "message_type": "alert",
+  "data": {
+    "transaction_id": "TXN006",
+    "timestamp": "2026-03-16T10:05:00Z",
+    "source_account": "ACC-1006",
+    "destination_account": "ACC-7700",
+    "amount": "200.00",
+    "currency": "XYZ",
+    "transaction_type": "transfer",
+    "description": "Test payment",
+    "metadata": {
+      "channel": "online",
+      "country": "US"
+    },
+    "status": "rejected",
+    "rejection_reason": "INVALID_CURRENCY",
+    "fraud_risk_score": 0,
+    "fraud_risk_level": "N/A",
+    "alert_type": "REJECTION",
+    "alert_reason": "Transaction rejected: INVALID_CURRENCY",
+    "alert_generated_at": "2026-03-24T08:47:03.276Z"
+  }
+}

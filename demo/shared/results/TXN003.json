@@ -1,6 +1,6 @@
 {
-  "message_id": "de183d08-0675-4bd2-afae-5fe2811db1a4",
-  "timestamp": "2026-03-24T08:35:58.566Z",
+  "message_id": "b500bfa1-bc87-47d8-85fa-3976b689b1d6",
+  "timestamp": "2026-03-24T08:47:03.278Z",
   "source_agent": "reporting_agent",
   "target_agent": "none",
   "message_type": "result",
@@ -18,8 +18,8 @@
       "country": "US"
     },
     "status": "validated",
-    "fraud_risk_score": 3,
-    "fraud_risk_level": "MEDIUM",
-    "processed_at": "2026-03-24T08:35:58.566Z"
+    "fraud_risk_score": 0,
+    "fraud_risk_level": "LOW",
+    "processed_at": "2026-03-24T08:47:03.278Z"
   }
 }

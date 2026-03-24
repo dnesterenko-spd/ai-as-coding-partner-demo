@@ -1,6 +1,6 @@
 {
-  "message_id": "c5088f52-bbd1-4119-866b-7fc1f96d0d9c",
-  "timestamp": "2026-03-24T08:35:58.567Z",
+  "message_id": "de3dfd90-b2e1-49bf-a79c-98a94c3bdec0",
+  "timestamp": "2026-03-24T08:47:03.278Z",
   "source_agent": "reporting_agent",
   "target_agent": "none",
   "message_type": "result",
@@ -21,6 +21,6 @@
     "rejection_reason": "INVALID_CURRENCY",
     "fraud_risk_score": 0,
     "fraud_risk_level": "N/A",
-    "processed_at": "2026-03-24T08:35:58.567Z"
+    "processed_at": "2026-03-24T08:47:03.278Z"
   }
 }

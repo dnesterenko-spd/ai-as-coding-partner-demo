@@ -1,23 +1,59 @@
 import { runValidator } from '../agents/transaction_validator';
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { loadConfig } from '../config/loader';
 
 // Mock node:fs/promises
 jest.mock('node:fs/promises');
+
+// Mock config loader
+jest.mock('../config/loader', () => ({
+  loadConfig: jest.fn(),
+  clearConfigCache: jest.fn(),
+}));
 
 const mockedReaddir = readdir as jest.MockedFunction<typeof readdir>;
 const mockedReadFile = readFile as jest.MockedFunction<typeof readFile>;
 const mockedWriteFile = writeFile as jest.MockedFunction<typeof writeFile>;
 const mockedMkdir = mkdir as jest.MockedFunction<typeof mkdir>;
+const mockedLoadConfig = loadConfig as jest.MockedFunction<typeof loadConfig>;
 
 describe('Transaction Validator - runValidator', () => {
   const inputDir = path.join(process.cwd(), 'shared', 'input');
   const outputDir = path.join(process.cwd(), 'shared', 'output');
 
+  const mockConfig = {
+    fraud_detection: {
+      high_value_threshold: 10000,
+      very_high_value_threshold: 50000,
+      high_value_points: 3,
+      very_high_value_points: 7,
+      unusual_hours_start: 2,
+      unusual_hours_end: 5,
+      unusual_hours_points: 2,
+      cross_border_points: 1,
+      risk_thresholds: { low_max: 2, medium_max: 6, high_min: 7 },
+    },
+    compliance: {
+      blocked_currencies: ['XYZ'],
+      valid_currencies: ['USD', 'EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'CHF', 'CNY'],
+      aml_reporting_threshold: 10000,
+    },
+    notification: {
+      alert_on_rejection: true,
+      alert_on_high_risk: true,
+      alert_on_aml_threshold: true,
+    },
+    validation: {
+      required_fields: ['transaction_id', 'amount', 'currency', 'source_account', 'destination_account'],
+    },
+  };
+
   beforeEach(() => {
     jest.clearAllMocks();
     jest.spyOn(console, 'log').mockImplementation();
     jest.spyOn(console, 'error').mockImplementation();
+    mockedLoadConfig.mockResolvedValue(mockConfig as any);
   });
 
   afterEach(() => {

@@ -1,0 +1,28 @@
+{
+  "message_id": "be3cb9f4-6396-4bf1-af41-56ee480c7940",
+  "timestamp": "2026-03-24T08:47:03.277Z",
+  "source_agent": "notification_agent",
+  "target_agent": "monitoring_system",
+  "message_type": "alert",
+  "data": {
+    "transaction_id": "TXN007",
+    "timestamp": "2026-03-16T10:10:00Z",
+    "source_account": "ACC-1007",
+    "destination_account": "ACC-8800",
+    "amount": "-100.00",
+    "currency": "GBP",
+    "transaction_type": "refund",
+    "description": "Refund for order #8821",
+    "metadata": {
+      "channel": "online",
+      "country": "GB"
+    },
+    "status": "rejected",
+    "rejection_reason": "NEGATIVE_AMOUNT",
+    "fraud_risk_score": 0,
+    "fraud_risk_level": "N/A",
+    "alert_type": "REJECTION",
+    "alert_reason": "Transaction rejected: NEGATIVE_AMOUNT",
+    "alert_generated_at": "2026-03-24T08:47:03.277Z"
+  }
+}

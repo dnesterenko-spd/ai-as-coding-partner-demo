@@ -1,6 +1,6 @@
 {
   "fraud_detection": {
-    "high_value_threshold": 5000,
+    "high_value_threshold": 10000,
     "very_high_value_threshold": 50000,
     "high_value_points": 3,
     "very_high_value_points": 7,

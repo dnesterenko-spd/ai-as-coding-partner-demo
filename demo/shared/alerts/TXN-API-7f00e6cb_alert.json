@@ -1,0 +1,27 @@
+{
+  "message_id": "c762768c-103e-4182-9b12-167e5083a734",
+  "timestamp": "2026-03-24T08:47:03.275Z",
+  "source_agent": "notification_agent",
+  "target_agent": "monitoring_system",
+  "message_type": "alert",
+  "data": {
+    "transaction_id": "TXN-API-7f00e6cb",
+    "timestamp": "2024-01-15T10:30:00Z",
+    "source_account": "ACC-TEST-001",
+    "destination_account": "ACC-TEST-002",
+    "amount": "15000",
+    "currency": "USD",
+    "transaction_type": "transfer",
+    "description": "API test transaction",
+    "metadata": {
+      "country": "US",
+      "channel": "api"
+    },
+    "status": "validated",
+    "fraud_risk_score": 3,
+    "fraud_risk_level": "MEDIUM",
+    "alert_type": "AML_THRESHOLD",
+    "alert_reason": "Transaction exceeds AML reporting threshold of $10000",
+    "alert_generated_at": "2026-03-24T08:47:03.275Z"
+  }
+}

@@ -4,9 +4,40 @@ import { v4 as uuidv4 } from 'uuid';
 import { processMessage as validateMessage } from '../agents/transaction_validator';
 import { processMessage as scoreMessage } from '../agents/fraud_detector';
 import { processMessage as reportMessage } from '../agents/reporting_agent';
-import { TransactionData, ValidationResult, Message } from '../types';
+import { TransactionData, ValidationResult, Message, RulesConfig } from '../types';
 
 describe('Pipeline Integration Tests', () => {
+  const mockConfig: RulesConfig = {
+    fraud_detection: {
+      high_value_threshold: 10000,
+      very_high_value_threshold: 50000,
+      high_value_points: 3,
+      very_high_value_points: 7,
+      unusual_hours_start: 2,
+      unusual_hours_end: 5,
+      unusual_hours_points: 2,
+      cross_border_points: 1,
+      risk_thresholds: {
+        low_max: 2,
+        medium_max: 6,
+        high_min: 7,
+      },
+    },
+    compliance: {
+      blocked_currencies: ['XYZ'],
+      valid_currencies: ['USD', 'EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'CHF', 'CNY'],
+      aml_reporting_threshold: 10000,
+    },
+    notification: {
+      alert_on_rejection: true,
+      alert_on_high_risk: true,
+      alert_on_aml_threshold: true,
+    },
+    validation: {
+      required_fields: ['transaction_id', 'amount', 'currency', 'source_account', 'destination_account'],
+    },
+  };
+
   const testTransaction: TransactionData = {
     transaction_id: 'TXN-INT-001',
     timestamp: '2026-03-16T09:00:00Z',
@@ -24,7 +55,7 @@ describe('Pipeline Integration Tests', () => {
 
   test('complete transaction flow: validator -> fraud detector -> reporter', () => {
     // Step 1: Validate transaction
-    const validated = validateMessage(testTransaction);
+    const validated = validateMessage(testTransaction, mockConfig);
     expect(validated.status).toBe('validated');
     expect(validated.transaction_id).toBe('TXN-INT-001');
 
@@ -37,7 +68,7 @@ describe('Pipeline Integration Tests', () => {
       message_type: 'transaction',
       data: validated,
     };
-    const scored = scoreMessage(scoreMsg);
+    const scored = scoreMessage(scoreMsg, mockConfig);
     expect(scored.fraud_risk_level).toBe('LOW');
     expect(scored.fraud_risk_score).toBe(0);
 
@@ -62,7 +93,7 @@ describe('Pipeline Integration Tests', () => {
       currency: 'INVALID',
     };
 
-    const result = validateMessage(invalidTxn);
+    const result = validateMessage(invalidTxn, mockConfig);
     expect(result.status).toBe('rejected');
     expect(result.rejection_reason).toBe('INVALID_CURRENCY');
 
@@ -75,7 +106,7 @@ describe('Pipeline Integration Tests', () => {
       message_type: 'transaction',
       data: result,
     };
-    const scored = scoreMessage(scoreMsg);
+    const scored = scoreMessage(scoreMsg, mockConfig);
     expect(scored.fraud_risk_level).toBe('N/A');
     expect(scored.fraud_risk_score).toBe(0);
   });
@@ -87,7 +118,7 @@ describe('Pipeline Integration Tests', () => {
       amount: '75000.00',
     };
 
-    const validated = validateMessage(highValueTxn);
+    const validated = validateMessage(highValueTxn, mockConfig);
     expect(validated.status).toBe('validated');
 
     const scoreMsg: Message<ValidationResult> = {
@@ -98,7 +129,7 @@ describe('Pipeline Integration Tests', () => {
       message_type: 'transaction',
       data: validated,
     };
-    const scored = scoreMessage(scoreMsg);
+    const scored = scoreMessage(scoreMsg, mockConfig);
     expect(scored.fraud_risk_level).toBe('HIGH');
     expect(scored.fraud_risk_score).toBe(7);
   });
@@ -110,7 +141,7 @@ describe('Pipeline Integration Tests', () => {
       amount: '-100.00',
     };
 
-    const result = validateMessage(negativeAmountTxn);
+    const result = validateMessage(negativeAmountTxn, mockConfig);
     expect(result.status).toBe('rejected');
     expect(result.rejection_reason).toBe('NEGATIVE_AMOUNT');
   });
@@ -121,7 +152,7 @@ describe('Pipeline Integration Tests', () => {
       amount: '',
     };
 
-    const result = validateMessage(missingFieldTxn as TransactionData);
+    const result = validateMessage(missingFieldTxn as TransactionData, mockConfig);
     expect(result.status).toBe('rejected');
     expect(result.rejection_reason).toBe('MISSING_FIELD');
   });
@@ -138,7 +169,7 @@ describe('Pipeline Integration Tests', () => {
       },
     };
 
-    const validated = validateMessage(crossBorderTxn);
+    const validated = validateMessage(crossBorderTxn, mockConfig);
     expect(validated.status).toBe('validated');
 
     const scoreMsg: Message<ValidationResult> = {
@@ -149,7 +180,7 @@ describe('Pipeline Integration Tests', () => {
       message_type: 'transaction',
       data: validated,
     };
-    const scored = scoreMessage(scoreMsg);
+    const scored = scoreMessage(scoreMsg, mockConfig);
     // Cross-border adds 1 point
     expect(scored.fraud_risk_score).toBe(1);
     expect(scored.fraud_risk_level).toBe('LOW');
@@ -163,7 +194,7 @@ describe('Pipeline Integration Tests', () => {
       amount: '500.00',
     };
 
-    const validated = validateMessage(unusualHourTxn);
+    const validated = validateMessage(unusualHourTxn, mockConfig);
     expect(validated.status).toBe('validated');
 
     const scoreMsg: Message<ValidationResult> = {
@@ -174,7 +205,7 @@ describe('Pipeline Integration Tests', () => {
       message_type: 'transaction',
       data: validated,
     };
-    const scored = scoreMessage(scoreMsg);
+    const scored = scoreMessage(scoreMsg, mockConfig);
     // Unusual hour (02-04 UTC) adds 2 points
     expect(scored.fraud_risk_score).toBe(2);
     expect(scored.fraud_risk_level).toBe('LOW');
