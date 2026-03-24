@@ -3,6 +3,7 @@ import path from 'node:path';
 import { v4 as uuidv4 } from 'uuid';
 import { runValidator } from './agents/transaction_validator';
 import { runFraudDetector } from './agents/fraud_detector';
+import { runNotificationAgent } from './agents/notification_agent';
 import { runReportingAgent } from './agents/reporting_agent';
 import { TransactionData, Message, getISOTimestamp } from './types';
 
@@ -12,6 +13,7 @@ async function setupDirectories(): Promise<void> {
     path.join(process.cwd(), 'shared', 'output'),
     path.join(process.cwd(), 'shared', 'processing'),
     path.join(process.cwd(), 'shared', 'results'),
+    path.join(process.cwd(), 'shared', 'alerts'),
     path.join(process.cwd(), 'shared', 'logs'),
   ];
 
@@ -67,6 +69,9 @@ async function runPipeline(): Promise<void> {
 
     console.log(`\n[${getISOTimestamp()}] [orchestrator] Running Fraud Detector...\n`);
     await runFraudDetector();
+
+    console.log(`\n[${getISOTimestamp()}] [orchestrator] Running Notification Agent...\n`);
+    await runNotificationAgent();
 
     console.log(`\n[${getISOTimestamp()}] [orchestrator] Running Reporting Agent...\n`);
     await runReportingAgent();
