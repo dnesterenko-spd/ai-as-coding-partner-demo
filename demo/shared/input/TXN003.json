@@ -1,0 +1,21 @@
+{
+  "message_id": "b1f1e5ee-4fcd-45bc-8a2f-2850f4fa20e1",
+  "timestamp": "2026-03-24T08:35:58.536Z",
+  "source_agent": "orchestrator",
+  "target_agent": "transaction_validator",
+  "message_type": "transaction",
+  "data": {
+    "transaction_id": "TXN003",
+    "timestamp": "2026-03-16T09:30:00Z",
+    "source_account": "ACC-1003",
+    "destination_account": "ACC-9999",
+    "amount": "9999.99",
+    "currency": "USD",
+    "transaction_type": "transfer",
+    "description": "Consulting payment",
+    "metadata": {
+      "channel": "online",
+      "country": "US"
+    }
+  }
+}

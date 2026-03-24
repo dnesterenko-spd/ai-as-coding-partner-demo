@@ -1,0 +1,25 @@
+{
+  "message_id": "fe19263d-8b76-4c3c-ab31-251174be8200",
+  "timestamp": "2026-03-24T08:35:58.564Z",
+  "source_agent": "fraud_detector",
+  "target_agent": "reporting_agent",
+  "message_type": "transaction",
+  "data": {
+    "transaction_id": "TXN006",
+    "timestamp": "2026-03-16T10:05:00Z",
+    "source_account": "ACC-1006",
+    "destination_account": "ACC-7700",
+    "amount": "200.00",
+    "currency": "XYZ",
+    "transaction_type": "transfer",
+    "description": "Test payment",
+    "metadata": {
+      "channel": "online",
+      "country": "US"
+    },
+    "status": "rejected",
+    "rejection_reason": "INVALID_CURRENCY",
+    "fraud_risk_score": 0,
+    "fraud_risk_level": "N/A"
+  }
+}

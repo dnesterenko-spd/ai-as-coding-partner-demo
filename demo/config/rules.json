@@ -1,0 +1,36 @@
+{
+  "fraud_detection": {
+    "high_value_threshold": 5000,
+    "very_high_value_threshold": 50000,
+    "high_value_points": 3,
+    "very_high_value_points": 7,
+    "unusual_hours_start": 2,
+    "unusual_hours_end": 5,
+    "unusual_hours_points": 2,
+    "cross_border_points": 1,
+    "risk_thresholds": {
+      "low_max": 2,
+      "medium_max": 6,
+      "high_min": 7
+    }
+  },
+  "compliance": {
+    "blocked_currencies": ["XYZ"],
+    "valid_currencies": ["USD", "EUR", "GBP", "JPY", "CAD", "AUD", "CHF", "CNY"],
+    "aml_reporting_threshold": 10000
+  },
+  "notification": {
+    "alert_on_rejection": true,
+    "alert_on_high_risk": true,
+    "alert_on_aml_threshold": true
+  },
+  "validation": {
+    "required_fields": [
+      "transaction_id",
+      "amount",
+      "currency",
+      "source_account",
+      "destination_account"
+    ]
+  }
+}

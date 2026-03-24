@@ -1,0 +1,25 @@
+{
+  "message_id": "8ceae1f1-5ccd-4d31-89b1-f7000785b33f",
+  "timestamp": "2026-03-24T08:35:58.568Z",
+  "source_agent": "reporting_agent",
+  "target_agent": "none",
+  "message_type": "result",
+  "data": {
+    "transaction_id": "TXN008",
+    "timestamp": "2026-03-16T10:15:00Z",
+    "source_account": "ACC-1008",
+    "destination_account": "ACC-9900",
+    "amount": "3200.00",
+    "currency": "USD",
+    "transaction_type": "transfer",
+    "description": "Salary advance",
+    "metadata": {
+      "channel": "mobile",
+      "country": "US"
+    },
+    "status": "validated",
+    "fraud_risk_score": 0,
+    "fraud_risk_level": "LOW",
+    "processed_at": "2026-03-24T08:35:58.568Z"
+  }
+}
