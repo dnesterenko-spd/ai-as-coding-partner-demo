@@ -1,6 +1,6 @@
 {
-  "message_id": "2f9e3b80-f7a6-441f-bd34-3a77ba0a9df3",
-  "timestamp": "2026-03-24T08:47:03.275Z",
+  "message_id": "601f5b23-65f4-43ed-ad2d-cf48fcad2ec0",
+  "timestamp": "2026-03-24T08:51:08.828Z",
   "source_agent": "fraud_detector",
   "target_agent": "reporting_agent",
   "message_type": "transaction",

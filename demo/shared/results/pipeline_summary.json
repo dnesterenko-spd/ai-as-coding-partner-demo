@@ -1,16 +1,16 @@
 {
-  "total_transactions": 9,
-  "accepted_count": 7,
+  "total_transactions": 8,
+  "accepted_count": 6,
   "rejected_count": 2,
   "rejection_breakdown": {
     "INVALID_CURRENCY": 1,
     "NEGATIVE_AMOUNT": 1
   },
   "risk_distribution": {
-    "MEDIUM": 3,
     "LOW": 3,
+    "MEDIUM": 2,
     "HIGH": 1,
     "N/A": 2
   },
-  "generated_at": "2026-03-24T08:47:03.279Z"
+  "generated_at": "2026-03-24T08:51:08.522Z"
 }

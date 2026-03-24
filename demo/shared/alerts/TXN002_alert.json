@@ -1,6 +1,6 @@
 {
-  "message_id": "e58c3c3d-c143-4c8c-b521-65514b117985",
-  "timestamp": "2026-03-24T08:47:03.276Z",
+  "message_id": "e9a767e0-8cea-48f4-b7c4-e4265715c01b",
+  "timestamp": "2026-03-24T08:51:08.509Z",
   "source_agent": "notification_agent",
   "target_agent": "monitoring_system",
   "message_type": "alert",
@@ -22,6 +22,6 @@
     "fraud_risk_level": "MEDIUM",
     "alert_type": "AML_THRESHOLD",
     "alert_reason": "Transaction exceeds AML reporting threshold of $10000",
-    "alert_generated_at": "2026-03-24T08:47:03.276Z"
+    "alert_generated_at": "2026-03-24T08:51:08.509Z"
   }
 }

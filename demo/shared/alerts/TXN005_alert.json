@@ -1,6 +1,6 @@
 {
-  "message_id": "7d8becdb-205e-4be2-9a1f-1e2f718e060a",
-  "timestamp": "2026-03-24T08:47:03.276Z",
+  "message_id": "d03f4f7f-8d85-40ae-9cda-2acdbc531ec0",
+  "timestamp": "2026-03-24T08:51:08.510Z",
   "source_agent": "notification_agent",
   "target_agent": "monitoring_system",
   "message_type": "alert",
@@ -22,6 +22,6 @@
     "fraud_risk_level": "HIGH",
     "alert_type": "HIGH_RISK",
     "alert_reason": "High fraud risk detected (score: 7)",
-    "alert_generated_at": "2026-03-24T08:47:03.276Z"
+    "alert_generated_at": "2026-03-24T08:51:08.510Z"
   }
 }
